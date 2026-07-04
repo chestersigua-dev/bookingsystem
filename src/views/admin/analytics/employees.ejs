@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Employee Performance Metrics</h4>
+  <a href="/admin/dashboard" class="btn btn-outline-secondary btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-arrow-left"></i> Dashboard</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-transparent"><h6 class="m-0 fw-bold text-primary">Assigned Specialist Performance</h6></div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 text-start small">
+        <thead class="table-light">
+          <tr>
+            <th>Employee Name</th>
+            <th>Email</th>
+            <th>Total Appointments</th>
+            <th>Completed</th>
+            <th>Completion Rate</th>
+            <th>Cancellation Rate</th>
+            <th>Revenue Contributed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (employees.length === 0) { %>
+            <tr>
+              <td colspan="7" class="text-center py-4">No employees registered yet.</td>
+            </tr>
+          <% } else { %>
+            <% employees.forEach(emp => { %>
+              <tr>
+                <td><strong><%= emp.name %></strong></td>
+                <td><%= emp.email %></td>
+                <td><%= emp.totalBookings %></td>
+                <td><span class="badge bg-success"><%= emp.completedBookings %> sessions</span></td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <span class="me-2"><%= emp.completionRate %>%</span>
+                    <div class="progress w-50" style="height: 5px;">
+                      <div class="progress-bar bg-success" role="progressbar" style="width: <%= emp.completionRate %>%"></div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <span class="me-2"><%= emp.cancellationRate %>%</span>
+                    <div class="progress w-50" style="height: 5px;">
+                      <div class="progress-bar bg-danger" role="progressbar" style="width: <%= emp.cancellationRate %>%"></div>
+                    </div>
+                  </div>
+                </td>
+                <td><strong><%= settings.currency || '$' %><%= emp.revenue.toFixed(2) %></strong></td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

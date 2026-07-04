@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Edit Client: <%= client.firstName %> <%= client.lastName %></h4>
+  <a href="/admin/clients" class="btn btn-outline-secondary btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-arrow-left"></i> Back to List</a>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form action="/admin/clients/edit/<%= client.id %>?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">1. Personal Profile</h5>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="firstName" name="firstName" value="<%= client.firstName %>" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="lastName" name="lastName" value="<%= client.lastName %>" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="email" name="email" value="<%= client.email %>" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" name="phone" value="<%= client.phone || '' %>">
+            </div>
+            <div class="col-md-12 mb-3">
+              <label for="address" class="form-label">Home Address</label>
+              <textarea class="form-control" id="address" name="address" rows="2"><%= client.address || '' %></textarea>
+            </div>
+            <div class="col-md-12 mb-3">
+              <label for="photo" class="form-label">Update Client Photo</label>
+              <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
+              <% if (client.photo) { %>
+                <div class="mt-2 text-muted small">Current photo: <code><%= client.photo %></code></div>
+              <% } %>
+            </div>
+          </div>
+
+          <h5 class="fw-bold text-primary mb-3 border-top pt-3 border-bottom pb-2">2. Membership & Portal Auth</h5>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="membership" class="form-label">Membership status <span class="text-danger">*</span></label>
+              <select class="form-select" id="membership" name="membership" required>
+                <option value="Standard" <%= client.membership === 'Standard' ? 'selected' : '' %>>Standard</option>
+                <option value="Premium" <%= client.membership === 'Premium' ? 'selected' : '' %>>Premium</option>
+                <option value="VIP" <%= client.membership === 'VIP' ? 'selected' : '' %>>VIP</option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="password" class="form-label">Update Portal Password (Leave empty to keep current)</label>
+              <input type="password" class="form-control" id="password" name="password" placeholder="••••••••">
+            </div>
+          </div>
+
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary btn-lg" style="border-radius: var(--card-radius);">
+              Update Client Profile
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

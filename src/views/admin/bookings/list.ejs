@@ -1,0 +1,164 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Appointments log & Calendar</h4>
+  <a href="/admin/bookings/create" class="btn btn-primary" style="border-radius: var(--card-radius);"><i class="bi bi-calendar-plus me-1"></i> Book Appointment</a>
+</div>
+
+<!-- Search & Filters -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form action="/admin/bookings" method="GET" class="row g-3">
+      <div class="col-md-4">
+        <label for="search" class="form-label small text-muted">Search client name or email</label>
+        <input type="text" class="form-control" id="search" name="search" value="<%= search %>" placeholder="Type query...">
+      </div>
+      <div class="col-md-2">
+        <label for="status" class="form-label small text-muted">Status</label>
+        <select class="form-select" id="status" name="status">
+          <option value="">All Statuses</option>
+          <option value="Pending" <%= status === 'Pending' ? 'selected' : '' %>>Pending</option>
+          <option value="Confirmed" <%= status === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+          <option value="Completed" <%= status === 'Completed' ? 'selected' : '' %>>Completed</option>
+          <option value="Cancelled" <%= status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+          <option value="No Show" <%= status === 'No Show' ? 'selected' : '' %>>No Show</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="employeeId" class="form-label small text-muted">Staff</label>
+        <select class="form-select" id="employeeId" name="employeeId">
+          <option value="">All Staff</option>
+          <% employees.forEach(emp => { %>
+            <option value="<%= emp.id %>" <%= employeeId === emp.id ? 'selected' : '' %>><%= emp.firstName %> <%= emp.lastName %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="dateFrom" class="form-label small text-muted">Date From</label>
+        <input type="date" class="form-control" id="dateFrom" name="dateFrom" value="<%= dateFrom %>">
+      </div>
+      <div class="col-md-2">
+        <label for="dateTo" class="form-label small text-muted">Date To</label>
+        <input type="date" class="form-control" id="dateTo" name="dateTo" value="<%= dateTo %>">
+      </div>
+      <div class="col-12 text-end">
+        <button type="submit" class="btn btn-secondary px-4" style="border-radius: var(--card-radius);"><i class="bi bi-funnel me-1"></i> Apply Filters</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Table list -->
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 text-start small">
+        <thead class="table-light">
+          <tr>
+            <th>Client</th>
+            <th>Service Offered</th>
+            <th>Specialist</th>
+            <th>Scheduled Date</th>
+            <th>Time Slot</th>
+            <th>Price</th>
+            <th>Lifecycle Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (bookings.length === 0) { %>
+            <tr>
+              <td colspan="8" class="text-center py-5 text-muted">No appointments found matching constraints.</td>
+            </tr>
+          <% } else { %>
+            <% bookings.forEach(b => { %>
+              <tr id="row-<%= b.id %>">
+                <td>
+                  <a href="/admin/clients/profile/<%= b.client.id %>" class="fw-bold text-decoration-none text-dark d-block">
+                    <%= b.client.firstName %> <%= b.client.lastName %>
+                  </a>
+                  <span class="text-muted text-xs"><%= b.client.email %></span>
+                </td>
+                <td><strong><%= b.service.serviceName %></strong></td>
+                <td><%= b.employee ? `${b.employee.firstName} ${b.employee.lastName}` : 'Unassigned (Any)' %></td>
+                <td><%= new Date(b.bookingDate).toLocaleDateString() %></td>
+                <td><%= b.timeStart %> - <%= b.timeEnd %></td>
+                <td><%= settings.currency || '$' %><%= b.service.price.toFixed(2) %></td>
+                <td>
+                  <!-- Status dropdown badge -->
+                  <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle border-0 font-weight-bold" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="badge-btn-<%= b.id %>">
+                      <span class="badge bg-<%= b.status === 'Completed' ? 'success' : b.status === 'Confirmed' ? 'primary' : b.status === 'Cancelled' ? 'danger' : 'warning' %>" id="badge-<%= b.id %>">
+                        <%= b.status %>
+                      </span>
+                    </button>
+                    <ul class="dropdown-menu shadow border-0" style="border-radius: var(--card-radius);">
+                      <li><button class="dropdown-item" onclick="updateStatus('<%= b.id %>', 'Pending')"><i class="bi bi-clock me-2 text-warning"></i> Pending</button></li>
+                      <li><button class="dropdown-item" onclick="updateStatus('<%= b.id %>', 'Confirmed')"><i class="bi bi-check-circle me-2 text-primary"></i> Confirmed</button></li>
+                      <li><button class="dropdown-item" onclick="updateStatus('<%= b.id %>', 'Completed')"><i class="bi bi-check-all me-2 text-success"></i> Completed</button></li>
+                      <li><button class="dropdown-item" onclick="updateStatus('<%= b.id %>', 'Cancelled')"><i class="bi bi-x-circle me-2 text-danger"></i> Cancelled</button></li>
+                      <li><button class="dropdown-item" onclick="updateStatus('<%= b.id %>', 'No Show')"><i class="bi bi-slash-circle me-2 text-muted"></i> No Show</button></li>
+                    </ul>
+                  </div>
+                </td>
+                <td>
+                  <a href="/admin/bookings/edit/<%= b.id %>" class="btn btn-sm btn-light border"><i class="bi bi-pencil"></i> Details</a>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <% if (pages > 1) { %>
+    <div class="card-footer bg-transparent border-top py-3 d-flex justify-content-center">
+      <nav aria-label="Page navigation">
+        <ul class="pagination mb-0">
+          <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+            <a class="page-link" href="/admin/bookings?page=<%= currentPage - 1 %>&search=<%= search %>&status=<%= status %>&employeeId=<%= employeeId %>&dateFrom=<%= dateFrom %>&dateTo=<%= dateTo %>">Previous</a>
+          </li>
+          <% for(let i = 1; i <= pages; i++) { %>
+            <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+              <a class="page-link" href="/admin/bookings?page=<%= i %>&search=<%= search %>&status=<%= status %>&employeeId=<%= employeeId %>&dateFrom=<%= dateFrom %>&dateTo=<%= dateTo %>"><%= i %></a>
+            </li>
+          <% } %>
+          <li class="page-item <%= currentPage === pages ? 'disabled' : '' %>">
+            <a class="page-link" href="/admin/bookings?page=<%= currentPage + 1 %>&search=<%= search %>&status=<%= status %>&employeeId=<%= employeeId %>&dateFrom=<%= dateFrom %>&dateTo=<%= dateTo %>">Next</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  <% } %>
+</div>
+
+<script>
+  async function updateStatus(bookingId, status) {
+    try {
+      const response = await fetch(`/admin/bookings/status/${bookingId}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-csrf-token': '<%= csrfToken %>'
+        },
+        body: JSON.stringify({ status })
+      });
+      const data = await response.json();
+      if (data.success) {
+        // Update badge DOM instantly
+        const badge = document.getElementById(`badge-${bookingId}`);
+        badge.innerText = data.status;
+        
+        // Remove old classes
+        badge.className = 'badge';
+        if (data.status === 'Completed') badge.classList.add('bg-success');
+        else if (data.status === 'Confirmed') badge.classList.add('bg-primary');
+        else if (data.status === 'Cancelled') badge.classList.add('bg-danger');
+        else badge.classList.add('bg-warning');
+      } else {
+        alert('Failed to update status: ' + (data.error || 'Unknown error'));
+      }
+    } catch (e) {
+      alert('Error updating status.');
+    }
+  }
+</script>

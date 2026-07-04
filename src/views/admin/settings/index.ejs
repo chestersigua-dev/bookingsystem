@@ -1,0 +1,371 @@
+<h4 class="fw-bold mb-4">Super Admin Control Panel</h4>
+
+<div class="row">
+  <!-- Tabs Navigation -->
+  <div class="col-md-3 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <div class="nav flex-column nav-pills" id="settingsTabs" role="tablist" aria-orientation="vertical">
+          <button class="nav-link active text-start py-3 px-4 border-bottom" style="border-radius: var(--card-radius) var(--card-radius) 0 0;" id="tab-branding" data-bs-toggle="pill" data-bs-target="#panel-branding" type="button" role="tab" aria-controls="panel-branding" aria-selected="true">
+            <i class="bi bi-palette me-2 text-primary"></i> Theme & Branding Customizer
+          </button>
+          <button class="nav-link text-start py-3 px-4 border-bottom" id="tab-system" data-bs-toggle="pill" data-bs-target="#panel-system" type="button" role="tab" aria-controls="panel-system" aria-selected="false">
+            <i class="bi bi-gear-wide-connected me-2 text-success"></i> System Settings
+          </button>
+          <button class="nav-link text-start py-3 px-4 border-bottom" id="tab-backup" data-bs-toggle="pill" data-bs-target="#panel-backup" type="button" role="tab" aria-controls="panel-backup" aria-selected="false">
+            <i class="bi bi-database-fill-check me-2 text-info"></i> Backup & Restore Database
+          </button>
+          <button class="nav-link text-start py-3 px-4" style="border-radius: 0 0 var(--card-radius) var(--card-radius);" id="tab-info" data-bs-toggle="pill" data-bs-target="#panel-info" type="button" role="tab" aria-controls="panel-info" aria-selected="false">
+            <i class="bi bi-info-circle-fill me-2 text-warning"></i> System Info & Diagnostics
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Panels -->
+  <div class="col-md-9">
+    <div class="tab-content" id="settingsTabContent">
+      
+      <!-- Panel 1: Theme & Branding -->
+      <div class="tab-pane fade show active" id="panel-branding" role="tabpanel" aria-labelledby="tab-branding">
+        <div class="card shadow-sm">
+          <div class="card-header bg-transparent"><h5 class="fw-bold mb-0">Theme & Custom Colors Branding</h5></div>
+          <div class="card-body p-4">
+            <form action="/admin/settings?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+              <!-- Color Preset selectors -->
+              <div class="mb-4 bg-light p-3 rounded" style="border-radius: var(--card-radius);">
+                <label for="color_preset" class="form-label fw-bold">Built-in Theme Presets</label>
+                <select class="form-select" id="color_preset" onchange="applyThemePreset(this.value)">
+                  <option value="" disabled selected>-- Select a Preset to Apply Colors instantly --</option>
+                  <option value="blue">Blue Corporate</option>
+                  <option value="green">Green Balance</option>
+                  <option value="emerald">Emerald Nature</option>
+                  <option value="purple">Purple Admin (Default)</option>
+                  <option value="rose">Rose Delight</option>
+                  <option value="orange">Orange Warmth</option>
+                  <option value="slate">Slate Slate</option>
+                  <option value="dark">Dark Theme</option>
+                  <option value="light">Light Theme</option>
+                </select>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="system_name" class="form-label">System Name</label>
+                  <input type="text" class="form-control" id="system_name" name="system_name" value="<%= settings.system_name %>" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="system_short_name" class="form-label">System Short Name</label>
+                  <input type="text" class="form-control" id="system_short_name" name="system_short_name" value="<%= settings.system_short_name %>" required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label for="primary_color" class="form-label">Primary Color</label>
+                  <input type="color" class="form-control form-control-color w-100" id="primary_color" name="primary_color" value="<%= settings.primary_color %>">
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="secondary_color" class="form-label">Secondary Color</label>
+                  <input type="color" class="form-control form-control-color w-100" id="secondary_color" name="secondary_color" value="<%= settings.secondary_color %>">
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="accent_color" class="form-label">Accent Color</label>
+                  <input type="color" class="form-control form-control-color w-100" id="accent_color" name="accent_color" value="<%= settings.accent_color %>">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="logo" class="form-label">System Logo</label>
+                  <input type="file" class="form-control" id="logo" name="logo">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="favicon" class="form-label">Favicon</label>
+                  <input type="file" class="form-control" id="favicon" name="favicon">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="login_logo" class="form-label">Login Page Logo</label>
+                  <input type="file" class="form-control" id="login_logo" name="login_logo">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="login_bg" class="form-label">Login Background Image</label>
+                  <input type="file" class="form-control" id="login_bg" name="login_bg">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="card_radius" class="form-label">Card Corner Radius</label>
+                  <select class="form-select" id="card_radius" name="card_radius">
+                    <option value="0px" <%= settings.card_radius === '0px' ? 'selected' : '' %>>Flat (0px)</option>
+                    <option value="4px" <%= settings.card_radius === '4px' ? 'selected' : '' %>>Subtle (4px)</option>
+                    <option value="8px" <%= settings.card_radius === '8px' ? 'selected' : '' %>>Default (8px)</option>
+                    <option value="12px" <%= settings.card_radius === '12px' ? 'selected' : '' %>>Rounded (12px)</option>
+                    <option value="20px" <%= settings.card_radius === '20px' ? 'selected' : '' %>>Pill-like (20px)</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="font_family" class="form-label">Font Family</label>
+                  <select class="form-select" id="font_family" name="font_family">
+                    <option value="Inter" <%= settings.font_family === 'Inter' ? 'selected' : '' %>>Inter</option>
+                    <option value="Roboto" <%= settings.font_family === 'Roboto' ? 'selected' : '' %>>Roboto</option>
+                    <option value="Outfit" <%= settings.font_family === 'Outfit' ? 'selected' : '' %>>Outfit</option>
+                    <option value="Segoe UI" <%= settings.font_family === 'Segoe UI' ? 'selected' : '' %>>Segoe UI</option>
+                  </select>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                  <label for="footer_text" class="form-label">Footer Copyright text</label>
+                  <input type="text" class="form-control" id="footer_text" name="footer_text" value="<%= settings.footer_text %>">
+                </div>
+              </div>
+
+              <div class="text-end mt-3">
+                <button type="submit" class="btn btn-primary px-4" style="border-radius: var(--card-radius);">Save Branding Parameters</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: System Settings -->
+      <div class="tab-pane fade" id="panel-system" role="tabpanel" aria-labelledby="tab-system">
+        <div class="card shadow-sm">
+          <div class="card-header bg-transparent"><h5 class="fw-bold mb-0">Core Server & SMTP settings</h5></div>
+          <div class="card-body p-4">
+            <form action="/admin/settings" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+              <h6 class="fw-bold text-primary mb-3">SMTP Host Configuration</h6>
+              <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                  <label for="smtp_host" class="form-label">SMTP Host</label>
+                  <input type="text" class="form-control" id="smtp_host" name="smtp_host" value="<%= settings.smtp_host %>">
+                </div>
+                <div class="col-md-3 mb-3">
+                  <label for="smtp_port" class="form-label">SMTP Port</label>
+                  <input type="number" class="form-control" id="smtp_port" name="smtp_port" value="<%= settings.smtp_port %>">
+                </div>
+                <div class="col-md-3 mb-3">
+                  <label for="currency" class="form-label">System Currency Sign</label>
+                  <input type="text" class="form-control" id="currency" name="currency" value="<%= settings.currency %>">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="smtp_user" class="form-label">SMTP User / Username</label>
+                  <input type="text" class="form-control" id="smtp_user" name="smtp_user" value="<%= settings.smtp_user %>">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="smtp_pass" class="form-label">SMTP Password</label>
+                  <input type="password" class="form-control" id="smtp_pass" name="smtp_pass" value="<%= settings.smtp_pass %>">
+                </div>
+                <div class="col-md-12 mb-3">
+                  <label for="smtp_from" class="form-label">SMTP Email Header From</label>
+                  <input type="text" class="form-control" id="smtp_from" name="smtp_from" value="<%= settings.smtp_from %>">
+                </div>
+              </div>
+
+              <h6 class="fw-bold text-primary mb-3">General Rules & Schedules</h6>
+              <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                  <label for="timezone" class="form-label">Default System Timezone</label>
+                  <input type="text" class="form-control" id="timezone" name="timezone" value="<%= settings.timezone %>">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="session_timeout" class="form-label">Session Expire Threshold (Minutes)</label>
+                  <input type="number" class="form-control" id="session_timeout" name="session_timeout" value="<%= settings.session_timeout %>">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="working_hours_start" class="form-label">Store Hours Opens</label>
+                  <input type="time" class="form-control" id="working_hours_start" name="working_hours_start" value="<%= settings.working_hours_start %>">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="working_hours_end" class="form-label">Store Hours Closes</label>
+                  <input type="time" class="form-control" id="working_hours_end" name="working_hours_end" value="<%= settings.working_hours_end %>">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="maintenance_mode" class="form-label">Maintenance offline mode</label>
+                  <select class="form-select" id="maintenance_mode" name="maintenance_mode">
+                    <option value="true" <%= settings.maintenance_mode === 'true' ? 'selected' : '' %>>Locked (Enable)</option>
+                    <option value="false" <%= settings.maintenance_mode === 'false' ? 'selected' : '' %>>Online (Disable)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="text-end">
+                <button type="submit" class="btn btn-primary px-4" style="border-radius: var(--card-radius);">Save System Configuration</button>
+              </div>
+            </form>
+
+            <!-- Test SMTP Email Tool -->
+            <form action="/admin/settings/email-test" method="POST" class="border-top pt-4 mt-4">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <h6 class="fw-bold text-primary mb-2">Test SMTP Mailer Connection</h6>
+              <p class="text-muted small">Send a test notification message to verify connection rules.</p>
+              <div class="row">
+                <div class="col-md-8 mb-3">
+                  <input type="email" class="form-control" name="testEmail" placeholder="recipient@example.com" required style="border-radius: var(--card-radius);">
+                </div>
+                <div class="col-md-4">
+                  <button type="submit" class="btn btn-secondary w-100" style="border-radius: var(--card-radius);"><i class="bi bi-send me-1"></i> Send Test Email</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Backup & Restore -->
+      <div class="tab-pane fade" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup">
+        <div class="card shadow-sm">
+          <div class="card-header bg-transparent"><h5 class="fw-bold mb-0">System Backups Management</h5></div>
+          <div class="card-body p-4">
+            
+            <div class="bg-light p-4 rounded mb-4 text-start" style="border-radius: var(--card-radius);">
+              <h6 class="fw-bold"><i class="bi bi-download text-primary me-2"></i> Download System Database Backup</h6>
+              <p class="text-muted small mb-3">Downloads a complete serialized configuration backup (contains all Settings values, Clients databases, Services structures, and uploaded avatars/branding assets) formatted as a `.json` backup file.</p>
+              <a href="/admin/settings/backup" class="btn btn-primary" style="border-radius: var(--card-radius);"><i class="bi bi-file-earmark-arrow-down me-1"></i> Generate & Download Backup</a>
+            </div>
+
+            <div class="border-top pt-4 text-start">
+              <h6 class="fw-bold text-danger"><i class="bi bi-upload me-2"></i> Restore System Database Backup</h6>
+              <p class="text-muted small mb-3">Restore the platform settings from an uploaded `.json` backup file. <strong class="text-danger">WARNING: This will replace current database tables and matching media uploads folder contents!</strong></p>
+              
+              <form action="/admin/settings/restore?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data" onsubmit="return confirm('WARNING: Restoring will overwrite all current databases! Proceed?')">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <div class="row g-2">
+                  <div class="col-md-8">
+                    <input class="form-control" type="file" id="backupFile" name="backupFile" accept=".json" required>
+                  </div>
+                  <div class="col-md-4">
+                    <button type="submit" class="btn btn-danger w-100" style="border-radius: var(--card-radius);"><i class="bi bi-database-fill-up me-1"></i> Restore Backup File</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+            
+            <!-- Clear Cache tool -->
+            <div class="border-top pt-4 mt-4 text-start">
+              <h6 class="fw-bold"><i class="bi bi-trash-fill text-warning me-2"></i> Clear Application Caches</h6>
+              <form action="/admin/settings/clear-cache" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <p class="text-muted small mb-2">Forces configuration registers to refresh files cache.</p>
+                <button type="submit" class="btn btn-outline-warning btn-sm" style="border-radius: var(--card-radius);">Clear Cache Now</button>
+              </form>
+            </div>
+
+            <!-- Database Maintenance / Resets -->
+            <div class="border-top pt-4 mt-4 text-start">
+              <h6 class="fw-bold text-danger"><i class="bi bi-shield-slash-fill me-2"></i> Database Maintenance & Clean Resets</h6>
+              <p class="text-muted small">Perform destructive resets to clean existing records for catalog setup or new production deployments.</p>
+              
+              <div class="row g-3 mt-1">
+                <!-- Factory Reset -->
+                <div class="col-md-6">
+                  <div class="card bg-light border-0 p-3 h-100" style="border-radius: var(--card-radius);">
+                    <h6 class="fw-bold text-danger">Database Factory Reset</h6>
+                    <p class="text-muted small mb-3">Deletes all Client accounts, Services catalog, Appointment bookings, Audit records, notifications and activities. <strong>Staff and administrator user accounts are preserved.</strong></p>
+                    <form action="/admin/settings/factory-reset?_csrf=<%= csrfToken %>" method="POST" onsubmit="return confirm('DANGER: This will delete all client accounts, appointment bookings, services catalogs, audit histories, and activity feeds. Administrative and employee users are preserved. Proceed?')">
+                      <button type="submit" class="btn btn-danger btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-trash-fill me-1"></i> Run Factory Reset</button>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- Clean Install -->
+                <div class="col-md-6">
+                  <div class="card bg-light border-0 p-3 h-100" style="border-radius: var(--card-radius);">
+                    <h6 class="fw-bold text-danger">Clear for New Installs</h6>
+                    <p class="text-muted small mb-3">Deletes ALL clients, bookings, services, log audit feeds, and <strong>deletes all user accounts except Super Admins</strong>. Ready for fresh install.</p>
+                    <form action="/admin/settings/clean-install?_csrf=<%= csrfToken %>" method="POST" onsubmit="return confirm('CRITICAL WARNING: This will delete ALL users except Super Admins, all clients, all bookings, all services, and all log feeds. Only the main Super Admin account will remain. Proceed?')">
+                      <button type="submit" class="btn btn-danger btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-exclamation-octagon-fill me-1"></i> Clean for New Install</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: System Info -->
+      <div class="tab-pane fade" id="panel-info" role="tabpanel" aria-labelledby="tab-info">
+        <div class="card shadow-sm">
+          <div class="card-header bg-transparent"><h5 class="fw-bold mb-0">Server System Diagnostics</h5></div>
+          <div class="card-body p-4">
+            <div class="table-responsive">
+              <table class="table table-bordered text-start small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Diagnostic Parameter</th>
+                    <th>Configuration value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>System Name</td>
+                    <td><strong><%= sysInfo.name %></strong></td>
+                  </tr>
+                  <tr>
+                    <td>System Version</td>
+                    <td><span class="badge bg-secondary"><%= sysInfo.version %></span></td>
+                  </tr>
+                  <tr>
+                    <td>Build Signature</td>
+                    <td><code><%= sysInfo.buildNumber %></code></td>
+                  </tr>
+                  <tr>
+                    <td>Deployment Environment</td>
+                    <td><span class="badge bg-primary"><%= sysInfo.environment %></span></td>
+                  </tr>
+                  <tr>
+                    <td>Database Status</td>
+                    <td><span class="badge bg-success"><%= sysInfo.dbStatus %></span></td>
+                  </tr>
+                  <tr>
+                    <td>Server Timezone</td>
+                    <td><code><%= sysInfo.timezone %></code></td>
+                  </tr>
+                  <tr>
+                    <td>Server System Time</td>
+                    <td><%= sysInfo.serverTime %></td>
+                  </tr>
+                  <tr>
+                    <td>System Process Uptime</td>
+                    <td><%= sysInfo.uptime %></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Local JavaScript mapping presets colors instantly -->
+<script>
+  function applyThemePreset(preset) {
+    const primary = document.getElementById('primary_color');
+    const secondary = document.getElementById('secondary_color');
+    const accent = document.getElementById('accent_color');
+
+    const presets = {
+      blue: { primary: '#0d6efd', secondary: '#6c757d', accent: '#0dcaf0' },
+      green: { primary: '#198754', secondary: '#495057', accent: '#20c997' },
+      emerald: { primary: '#10b981', secondary: '#1e293b', accent: '#34d399' },
+      purple: { primary: '#6f42c1', secondary: '#e83e8c', accent: '#007bff' },
+      rose: { primary: '#f43f5e', secondary: '#fda4af', accent: '#475569' },
+      orange: { primary: '#fd7e14', secondary: '#ffc107', accent: '#4b5563' },
+      slate: { primary: '#475569', secondary: '#94a3b8', accent: '#0f172a' },
+      dark: { primary: '#212529', secondary: '#343a40', accent: '#6c757d' },
+      light: { primary: '#f8f9fa', secondary: '#e9ecef', accent: '#dee2e6' }
+    };
+
+    if (presets[preset]) {
+      primary.value = presets[preset].primary;
+      secondary.value = presets[preset].secondary;
+      accent.value = presets[preset].accent;
+    }
+  }
+</script>

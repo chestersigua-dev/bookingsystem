@@ -1,0 +1,127 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String   @id @default(uuid())
+  firstName           String
+  lastName            String
+  email               String   @unique
+  phone               String?
+  passwordHash        String
+  photo               String?
+  permissions         String   // Comma-separated list of permissions (e.g. "manage_users,manage_services")
+  role                String   // Super Admin, Administrator, Employee, Client
+  isActive            Boolean  @default(true)
+  mustChangePassword  Boolean  @default(false)
+  creatorId           String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  // Relations
+  bookings            Booking[] @relation("EmployeeBookings")
+  services            Service[] @relation("EmployeeServices")
+  auditLogs           AuditLog[]
+  activities          ActivityLog[]
+}
+
+model Client {
+  id           String   @id @default(uuid())
+  firstName    String
+  lastName     String
+  email        String   @unique
+  phone        String?
+  address      String?
+  photo        String?
+  passwordHash String
+  membership   String   @default("Standard") // Standard, Premium, VIP
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  bookings     Booking[]
+}
+
+model Service {
+  id              String   @id @default(uuid())
+  serviceName     String
+  description     String?
+  price           Float
+  durationMinutes Int
+  employeeId      String?
+  employee        User?     @relation("EmployeeServices", fields: [employeeId], references: [id])
+  dateAvailable   String?   // Days of week available, e.g. "Monday,Tuesday,Wednesday,Thursday,Friday"
+  timeStart       String?   // HH:MM format, e.g. "09:00"
+  timeEnd         String?   // HH:MM format, e.g. "17:00"
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  bookings        Booking[]
+}
+
+model Booking {
+  id          String   @id @default(uuid())
+  clientId    String
+  client      Client   @relation(fields: [clientId], references: [id])
+  serviceId   String
+  service     Service  @relation(fields: [serviceId], references: [id])
+  employeeId  String?
+  employee    User?    @relation("EmployeeBookings", fields: [employeeId], references: [id])
+  bookingDate DateTime
+  timeStart   String   // HH:MM, e.g., "10:00"
+  timeEnd     String   // HH:MM, e.g., "11:00"
+  status      String   @default("Pending") // Pending, Confirmed, Completed, Cancelled, No Show
+  remarks     String?
+  createdBy   String   // user ID, client ID, or "Public"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditLog {
+  id              String   @id @default(uuid())
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id])
+  email           String
+  role            String
+  ipAddress       String?
+  browser         String?
+  operatingSystem String?
+  device          String?
+  loginDate       String   // YYYY-MM-DD
+  loginTime       String   // HH:MM:SS
+  logoutTime      String?  // HH:MM:SS
+  status          String   // Success, Failed
+  createdAt       DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  message   String
+  read      Boolean  @default(false)
+  type      String   // info, warning, danger, success
+  createdAt DateTime @default(now())
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  action    String
+  details   String
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  userType  String   // User, Client, Public
+  createdAt DateTime @default(now())
+}

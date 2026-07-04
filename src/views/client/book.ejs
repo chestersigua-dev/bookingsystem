@@ -1,0 +1,102 @@
+<div class="card auth-card booking-card shadow border-primary border-top border-4 my-4">
+  <div class="card-body p-5">
+    <div class="text-center mb-4">
+      <div class="text-primary mb-3">
+        <i class="bi bi-calendar2-week fs-1"></i>
+      </div>
+      <h3 class="fw-bold">Book an Appointment</h3>
+      <p class="text-muted">Fill out the form below to secure your session. If you don't have an account, we will create one for you automatically.</p>
+    </div>
+
+    <!-- General alerts -->
+    <% if (success_msg && success_msg.length > 0) { %>
+      <div class="alert alert-success alert-dismissible fade show" role="alert" style="border-radius: var(--card-radius);">
+        <i class="bi bi-check-circle me-2"></i><%= success_msg %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <% } %>
+    <% if (error_msg && error_msg.length > 0) { %>
+      <div class="alert alert-danger alert-dismissible fade show" role="alert" style="border-radius: var(--card-radius);">
+        <i class="bi bi-exclamation-triangle me-2"></i><%= error_msg %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <% } %>
+
+    <form action="/book" method="POST" id="bookingForm">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">1. Personal Information</h5>
+      <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+          <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="firstName" name="firstName" required placeholder="John" style="border-radius: var(--card-radius);">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="lastName" name="lastName" required placeholder="Doe" style="border-radius: var(--card-radius);">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+          <input type="email" class="form-control" id="email" name="email" required placeholder="john.doe@example.com" style="border-radius: var(--card-radius);">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="phone" class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" id="phone" name="phone" placeholder="+1 555-0199" style="border-radius: var(--card-radius);">
+        </div>
+      </div>
+
+      <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">2. Appointment Selection</h5>
+      <div class="row mb-4">
+        <div class="col-md-12 mb-3">
+          <label for="serviceId" class="form-label">Choose Service <span class="text-danger">*</span></label>
+          <select class="form-select" id="serviceId" name="serviceId" required style="border-radius: var(--card-radius);">
+            <option value="" disabled selected>-- Select a Service --</option>
+            <% services.forEach(service => { %>
+              <option value="<%= service.id %>" data-price="<%= service.price %>" data-duration="<%= service.durationMinutes %>">
+                <%= service.serviceName %> (<%= service.durationMinutes %> mins) - <%= settings.currency || '$' %><%= service.price.toFixed(2) %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="bookingDate" class="form-label">Preferred Date <span class="text-danger">*</span></label>
+          <input type="date" class="form-control" id="bookingDate" name="bookingDate" required style="border-radius: var(--card-radius);">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="timeStart" class="form-label">Preferred Time <span class="text-danger">*</span></label>
+          <input type="time" class="form-control" id="timeStart" name="timeStart" required style="border-radius: var(--card-radius);">
+        </div>
+      </div>
+
+      <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">3. Additional Notes</h5>
+      <div class="mb-4">
+        <label for="remarks" class="form-label">Special Requests / Remarks</label>
+        <textarea class="form-control" id="remarks" name="remarks" rows="3" placeholder="Tell us if you have any preferences or details we should know..." style="border-radius: var(--card-radius);"></textarea>
+      </div>
+
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg fw-bold" style="border-radius: var(--card-radius);">
+          <i class="bi bi-calendar2-check-fill me-2"></i> Book Appointment Now
+        </button>
+        <div class="text-center mt-3">
+          <p class="text-muted small mb-0">Already have an account? <a href="/auth/login" class="text-primary text-decoration-none fw-bold">Sign In Here</a></p>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Simple check on booking date to make sure it isn't in the past
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    const dateInput = document.getElementById('bookingDate').value;
+    const selectedDate = new Date(dateInput);
+    selectedDate.setHours(23,59,59,999); // allow today
+    const today = new Date();
+    
+    if (selectedDate < today) {
+      e.preventDefault();
+      alert('Preferred appointment date cannot be in the past!');
+    }
+  });
+</script>

@@ -1,0 +1,312 @@
+<!-- KPI SaaS Metrics Cards row -->
+<div class="row">
+  <div class="col-md-3 col-sm-6 mb-4">
+    <div class="card shadow-sm border-0 border-start border-primary border-4 h-100 py-2">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1" style="font-size: 0.75rem; letter-spacing: 0.05rem;">Clients Total</div>
+            <div class="h5 mb-0 fw-bold text-gray-800"><%= overview.totalClients %></div>
+          </div>
+          <i class="bi bi-people fs-2 text-primary opacity-50"></i>
+        </div>
+        <div class="mt-2 text-muted small">
+          <span class="text-success"><i class="bi bi-arrow-up-right me-1"></i>+<%= overview.newClientsThisMonth %></span> this month
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 col-sm-6 mb-4">
+    <div class="card shadow-sm border-0 border-start border-success border-4 h-100 py-2">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-xs font-weight-bold text-success text-uppercase mb-1" style="font-size: 0.75rem; letter-spacing: 0.05rem;">Revenue Today</div>
+            <div class="h5 mb-0 fw-bold text-gray-800"><%= settings.currency || '$' %><%= overview.revenueToday.toFixed(2) %></div>
+          </div>
+          <i class="bi bi-wallet2 fs-2 text-success opacity-50"></i>
+        </div>
+        <div class="mt-2 text-muted small">
+          Month: <strong><%= settings.currency || '$' %><%= overview.revenueThisMonth.toFixed(2) %></strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 col-sm-6 mb-4">
+    <div class="card shadow-sm border-0 border-start border-info border-4 h-100 py-2">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-xs font-weight-bold text-info text-uppercase mb-1" style="font-size: 0.75rem; letter-spacing: 0.05rem;">Today's Bookings</div>
+            <div class="h5 mb-0 fw-bold text-gray-800"><%= overview.bookingsToday %></div>
+          </div>
+          <i class="bi bi-calendar-check fs-2 text-info opacity-50"></i>
+        </div>
+        <div class="mt-2 text-muted small">
+          Upcoming: <strong><%= overview.upcomingBookings %></strong> scheduled
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3 col-sm-6 mb-4">
+    <div class="card shadow-sm border-0 border-start border-warning border-4 h-100 py-2">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1" style="font-size: 0.75rem; letter-spacing: 0.05rem;">Revenue Year</div>
+            <div class="h5 mb-0 fw-bold text-gray-800"><%= settings.currency || '$' %><%= overview.revenueThisYear.toFixed(2) %></div>
+          </div>
+          <i class="bi bi-graph-up-arrow fs-2 text-warning opacity-50"></i>
+        </div>
+        <div class="mt-2 text-muted small">
+          Completed: <strong><%= overview.completedBookingsCount %></strong> appointments
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Grid row -->
+<div class="row">
+  <div class="col-xl-8 col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-transparent d-flex align-items-center justify-content-between">
+        <h6 class="m-0 fw-bold text-primary">Monthly Business Earnings Overview</h6>
+        <div class="dropdown no-arrow">
+          <a class="text-muted text-decoration-none" href="/admin/reports"><i class="bi bi-file-earmark-spreadsheet me-1"></i> Reports</a>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="height: 320px; position: relative;">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-transparent">
+        <h6 class="m-0 fw-bold text-primary">Membership Segment Distribution</h6>
+      </div>
+      <div class="card-body">
+        <div style="height: 320px; position: relative;">
+          <canvas id="membershipChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Additional Charts row -->
+<div class="row mt-2">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-transparent">
+        <h6 class="m-0 fw-bold text-primary">Top Services Booked</h6>
+      </div>
+      <div class="card-body">
+        <div style="height: 250px; position: relative;">
+          <canvas id="servicesChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-transparent">
+        <h6 class="m-0 fw-bold text-primary">Booking Status Summary</h6>
+      </div>
+      <div class="card-body">
+        <div style="height: 250px; position: relative;">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Data grid lists and logs feed row -->
+<div class="row mt-2">
+  <!-- Recent Bookings Table -->
+  <div class="col-xl-8 col-lg-7 mb-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+        <h6 class="m-0 fw-bold text-primary">Recent Appointment Requests</h6>
+        <a href="/admin/bookings" class="btn btn-outline-primary btn-sm" style="border-radius: var(--card-radius);">View Calendar</a>
+      </div>
+      <div class="card-body p-0">
+        <% if (recentBookings.length === 0) { %>
+          <div class="text-center p-5 text-muted">No appointments found.</div>
+        <% } else { %>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Client</th>
+                  <th>Offering</th>
+                  <th>Date & Time</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentBookings.forEach(b => { %>
+                  <tr>
+                    <td>
+                      <div class="fw-bold"><%= b.client.firstName %> <%= b.client.lastName %></div>
+                      <div class="text-muted small"><%= b.client.email %></div>
+                    </td>
+                    <td><%= b.service.serviceName %></td>
+                    <td><%= new Date(b.bookingDate).toLocaleDateString() %> at <%= b.timeStart %></td>
+                    <td>
+                      <span class="badge bg-<%= b.status === 'Completed' ? 'success' : b.status === 'Confirmed' ? 'primary' : b.status === 'Cancelled' ? 'danger' : 'warning' %>">
+                        <%= b.status %>
+                      </span>
+                    </td>
+                    <td>
+                      <a href="/admin/bookings/edit/<%= b.id %>" class="btn btn-sm btn-light border" style="border-radius: var(--card-radius);"><i class="bi bi-pencil"></i></a>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Realtime Activity Stream -->
+  <div class="col-xl-4 col-lg-5 mb-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-transparent">
+        <h6 class="m-0 fw-bold text-primary">Live Activity Stream</h6>
+      </div>
+      <div class="card-body">
+        <div class="activity-feed">
+          <% if (recentActivities.length === 0) { %>
+            <div class="text-center py-4 text-muted">No recent operations logged.</div>
+          <% } else { %>
+            <% recentActivities.forEach(act => { %>
+              <div class="feed-item">
+                <div class="fw-bold text-dark small"><%= act.action %></div>
+                <p class="text-muted small mb-0"><%= act.details %></p>
+                <span class="text-muted" style="font-size: 0.7rem;"><%= new Date(act.createdAt).toLocaleTimeString() %></span>
+              </div>
+            <% }) %>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ChartJS Script Injections -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const chartData = <%- JSON.stringify(chartData) %>;
+    const currency = '<%= settings.currency || "$" %>';
+
+    // 1. Monthly Revenue Area Chart
+    const revLabels = chartData.revenueOverTime.map(r => r.label);
+    const revAmounts = chartData.revenueOverTime.map(r => r.amount);
+
+    new Chart(document.getElementById('revenueChart'), {
+      type: 'line',
+      data: {
+        labels: revLabels.length > 0 ? revLabels : ['No Data'],
+        datasets: [{
+          label: 'Earning Amount (' + currency + ')',
+          data: revAmounts.length > 0 ? revAmounts : [0],
+          backgroundColor: 'rgba(111, 66, 193, 0.05)',
+          borderColor: 'rgb(111, 66, 193)',
+          pointBackgroundColor: 'rgb(111, 66, 193)',
+          pointBorderColor: '#fff',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              callback: function(value) { return currency + value; }
+            }
+          }
+        }
+      }
+    });
+
+    // 2. Membership Donut Chart
+    new Chart(document.getElementById('membershipChart'), {
+      type: 'doughnut',
+      data: {
+        labels: chartData.membership.labels.length > 0 ? chartData.membership.labels : ['None'],
+        datasets: [{
+          data: chartData.membership.data.length > 0 ? chartData.membership.data : [0],
+          backgroundColor: ['#6f42c1', '#e83e8c', '#007bff', '#198754', '#ffc107', '#20c997'],
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+
+    // 3. Service Popularity Bar Chart
+    const srvLabels = chartData.popularServices.map(s => s.name);
+    const srvCounts = chartData.popularServices.map(s => s.count);
+
+    new Chart(document.getElementById('servicesChart'), {
+      type: 'bar',
+      data: {
+        labels: srvLabels.length > 0 ? srvLabels : ['None'],
+        datasets: [{
+          label: 'Appointments Booked',
+          data: srvCounts.length > 0 ? srvCounts : [0],
+          backgroundColor: 'rgba(232, 62, 140, 0.85)',
+          borderColor: 'rgb(232, 62, 140)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+    // 4. Status Pie Chart
+    new Chart(document.getElementById('statusChart'), {
+      type: 'pie',
+      data: {
+        labels: chartData.bookingStatus.labels.length > 0 ? chartData.bookingStatus.labels : ['None'],
+        datasets: [{
+          data: chartData.bookingStatus.data.length > 0 ? chartData.bookingStatus.data : [0],
+          backgroundColor: ['#ffc107', '#0d6efd', '#198754', '#dc3545', '#6c757d'],
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  });
+</script>

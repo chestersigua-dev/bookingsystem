@@ -1,0 +1,101 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Login Audits & Heatmaps</h4>
+  <a href="/admin/dashboard" class="btn btn-outline-secondary btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-arrow-left"></i> Dashboard</a>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm p-3">
+      <div class="text-xs font-weight-bold text-muted text-uppercase mb-1">Failed Login Attempts</div>
+      <h3 class="fw-bold text-danger mb-0"><%= failedCount %></h3>
+      <span class="text-muted small">Total failed authentication logs</span>
+    </div>
+  </div>
+  
+  <div class="col-md-6 col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-transparent"><h6 class="m-0 fw-bold text-primary">Login Heatmap by Hour of Day</h6></div>
+      <div class="card-body">
+        <div style="height: 120px; position: relative;">
+          <canvas id="loginHeatmapChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-transparent"><h6 class="m-0 fw-bold text-primary">Detailed Security Audit Log (Last 30 sessions)</h6></div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 text-start small">
+        <thead class="table-light">
+          <tr>
+            <th>User Email</th>
+            <th>Role</th>
+            <th>IP Address</th>
+            <th>Device</th>
+            <th>Operating System</th>
+            <th>Browser</th>
+            <th>Date & Time</th>
+            <th>Logout Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (recentLogins.length === 0) { %>
+            <tr>
+              <td colspan="9" class="text-center py-4">No audit logs found.</td>
+            </tr>
+          <% } else { %>
+            <% recentLogins.forEach(log => { %>
+              <tr>
+                <td><strong><%= log.email %></strong></td>
+                <td><span class="badge bg-secondary"><%= log.role %></span></td>
+                <td><code><%= log.ipAddress || '127.0.0.1' %></code></td>
+                <td><span class="badge bg-light text-dark border"><%= log.device %></span></td>
+                <td><%= log.operatingSystem %></td>
+                <td><%= log.browser %></td>
+                <td><%= log.loginDate %> at <%= log.loginTime %></td>
+                <td><%= log.logoutTime || '-' %></td>
+                <td>
+                  <span class="badge bg-<%= log.status === 'Success' ? 'success' : 'danger' %>">
+                    <%= log.status %>
+                  </span>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const heatmapData = <%- JSON.stringify(heatmap) %>;
+    
+    new Chart(document.getElementById('loginHeatmapChart'), {
+      type: 'bar',
+      data: {
+        labels: Array.from({length: 24}, (_, i) => String(i).padStart(2, '0') + ':00'),
+        datasets: [{
+          label: 'Login success count',
+          data: heatmapData,
+          backgroundColor: 'rgba(13, 110, 253, 0.75)',
+          borderColor: 'rgb(13, 110, 253)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, ticks: { precision: 0 } }
+        }
+      }
+    });
+  });
+</script>

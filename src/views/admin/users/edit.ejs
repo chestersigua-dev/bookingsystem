@@ -1,0 +1,114 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Edit Staff Account: <%= editUser.firstName %> <%= editUser.lastName %></h4>
+  <a href="/admin/users" class="btn btn-outline-secondary btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-arrow-left"></i> Back to List</a>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form action="/admin/users/edit/<%= editUser.id %>?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">1. Personal Profile</h5>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="firstName" name="firstName" value="<%= editUser.firstName %>" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="lastName" name="lastName" value="<%= editUser.lastName %>" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="email" name="email" value="<%= editUser.email %>" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" name="phone" value="<%= editUser.phone || '' %>">
+            </div>
+            <div class="col-md-12 mb-3">
+              <label for="photo" class="form-label">Update Profile Picture (Avatar)</label>
+              <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
+              <% if (editUser.photo) { %>
+                <div class="mt-2 text-muted small">Current avatar filename: <code><%= editUser.photo %></code></div>
+              <% } %>
+            </div>
+          </div>
+
+          <h5 class="fw-bold text-primary mb-3 border-top pt-3 border-bottom pb-2">2. Role & Authentication</h5>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="role" class="form-label">System Role <span class="text-danger">*</span></label>
+              <select class="form-select" id="role" name="role" required <%= editUser.role === 'Super Admin' ? 'disabled' : '' %>>
+                <option value="Super Admin" <%= editUser.role === 'Super Admin' ? 'selected' : '' %>>Super Admin</option>
+                <option value="Administrator" <%= editUser.role === 'Administrator' ? 'selected' : '' %>>Administrator</option>
+                <option value="Employee" <%= editUser.role === 'Employee' ? 'selected' : '' %>>Employee</option>
+              </select>
+              <% if (editUser.role === 'Super Admin') { %>
+                <!-- Hidden input if disabled to keep it in form payload -->
+                <input type="hidden" name="role" value="Super Admin">
+              <% } %>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="password" class="form-label">Update Password (Leave empty to keep current)</label>
+              <input type="password" class="form-control" id="password" name="password" placeholder="••••••••">
+            </div>
+          </div>
+
+          <% if (editUser.role !== 'Super Admin') { %>
+            <h5 class="fw-bold text-primary mb-3 border-top pt-3 border-bottom pb-2">3. Permission Allocation</h5>
+            <p class="text-muted small">Select functional modules this account can access.</p>
+            
+            <div class="row mb-4">
+              <div class="col-md-6 mb-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="permissions" value="manage_users" id="perm-users" <%= userPermissions.includes('manage_users') ? 'checked' : '' %>>
+                  <label class="form-check-label" for="perm-users">Manage Users / Staff</label>
+                </div>
+              </div>
+              <div class="col-md-6 mb-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="permissions" value="manage_clients" id="perm-clients" <%= userPermissions.includes('manage_clients') ? 'checked' : '' %>>
+                  <label class="form-check-label" for="perm-clients">Manage Clients Profiles</label>
+                </div>
+              </div>
+              <div class="col-md-6 mb-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="permissions" value="manage_services" id="perm-services" <%= userPermissions.includes('manage_services') ? 'checked' : '' %>>
+                  <label class="form-check-label" for="perm-services">Manage Service Offers</label>
+                </div>
+              </div>
+              <div class="col-md-6 mb-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="permissions" value="manage_bookings" id="perm-bookings" <%= userPermissions.includes('manage_bookings') ? 'checked' : '' %>>
+                  <label class="form-check-label" for="perm-bookings">Manage Bookings / Calendar</label>
+                </div>
+              </div>
+              <div class="col-md-6 mb-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="permissions" value="manage_reports" id="perm-reports" <%= userPermissions.includes('manage_reports') ? 'checked' : '' %>>
+                  <label class="form-check-label" for="perm-reports">Manage Reports & Exports</label>
+                </div>
+              </div>
+              <div class="col-md-6 mb-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="permissions" value="manage_settings" id="perm-settings" <%= userPermissions.includes('manage_settings') ? 'checked' : '' %>>
+                  <label class="form-check-label" for="perm-settings">Manage System Settings</label>
+                </div>
+              </div>
+            </div>
+          <% } %>
+
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary btn-lg" style="border-radius: var(--card-radius);">
+              Update Account Details
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

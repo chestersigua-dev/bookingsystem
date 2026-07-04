@@ -1,0 +1,93 @@
+<h4 class="fw-bold mb-4">Analytical Reports & Data Exports</h4>
+
+<div class="row">
+  <!-- Card 1: Bookings -->
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm h-100 border-top border-primary border-3">
+      <div class="card-body">
+        <h5 class="card-title fw-bold mb-2"><i class="bi bi-calendar-event text-primary me-2"></i> Bookings Report</h5>
+        <p class="card-text text-muted small">Summarizes all scheduled appointments, details on clients, assigning professional, timing slot ranges, and current booking status.</p>
+      </div>
+      <div class="card-footer bg-transparent border-0 d-grid gap-2 mb-3 px-3">
+        <a href="/admin/reports/generate?type=bookings&format=csv" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-spreadsheet me-2 text-success"></i> Export as CSV</a>
+        <a href="/admin/reports/generate?type=bookings&format=excel" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-excel me-2 text-info"></i> Export as Excel</a>
+        <a href="/admin/reports/generate?type=bookings&format=pdf" target="_blank" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-pdf me-2 text-danger"></i> Print / Export PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2: Revenue -->
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm h-100 border-top border-success border-3">
+      <div class="card-body">
+        <h5 class="card-title fw-bold mb-2"><i class="bi bi-wallet2 text-success me-2"></i> Revenue Report</h5>
+        <p class="card-text text-muted small">Details on business earnings from completed appointments, tracking amounts paid and dates of collections.</p>
+      </div>
+      <div class="card-footer bg-transparent border-0 d-grid gap-2 mb-3 px-3">
+        <a href="/admin/reports/generate?type=revenue&format=csv" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-spreadsheet me-2 text-success"></i> Export as CSV</a>
+        <a href="/admin/reports/generate?type=revenue&format=excel" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-excel me-2 text-info"></i> Export as Excel</a>
+        <a href="/admin/reports/generate?type=revenue&format=pdf" target="_blank" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-pdf me-2 text-danger"></i> Print / Export PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: Clients -->
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm h-100 border-top border-warning border-3">
+      <div class="card-body">
+        <h5 class="card-title fw-bold mb-2"><i class="bi bi-person-badge text-warning me-2"></i> Client Directory</h5>
+        <p class="card-text text-muted small">Profiles logs of registered clients, detailing contact information, membership tier classifications, and booking totals.</p>
+      </div>
+      <div class="card-footer bg-transparent border-0 d-grid gap-2 mb-3 px-3">
+        <a href="/admin/reports/generate?type=clients&format=csv" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-spreadsheet me-2 text-success"></i> Export as CSV</a>
+        <a href="/admin/reports/generate?type=clients&format=excel" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-excel me-2 text-info"></i> Export as Excel</a>
+        <a href="/admin/reports/generate?type=clients&format=pdf" target="_blank" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-pdf me-2 text-danger"></i> Print / Export PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4: Services -->
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm h-100 border-top border-info border-3">
+      <div class="card-body">
+        <h5 class="card-title fw-bold mb-2"><i class="bi bi-layers text-info me-2"></i> Services Catalog</h5>
+        <p class="card-text text-muted small">Lists of all business offerings, pricing structures, durations parameters, and assigned staff specialists.</p>
+      </div>
+      <div class="card-footer bg-transparent border-0 d-grid gap-2 mb-3 px-3">
+        <a href="/admin/reports/generate?type=services&format=csv" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-spreadsheet me-2 text-success"></i> Export as CSV</a>
+        <a href="/admin/reports/generate?type=services&format=excel" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-excel me-2 text-info"></i> Export as Excel</a>
+        <a href="/admin/reports/generate?type=services&format=pdf" target="_blank" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-pdf me-2 text-danger"></i> Print / Export PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 5: Users -->
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm h-100 border-top border-secondary border-3">
+      <div class="card-body">
+        <h5 class="card-title fw-bold mb-2"><i class="bi bi-people text-secondary me-2"></i> User Directory</h5>
+        <p class="card-text text-muted small">Logs of system users (Super Admin, Admin, Employees) detailing emails, permissions and status settings.</p>
+      </div>
+      <div class="card-footer bg-transparent border-0 d-grid gap-2 mb-3 px-3">
+        <a href="/admin/reports/generate?type=users&format=csv" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-spreadsheet me-2 text-success"></i> Export as CSV</a>
+        <a href="/admin/reports/generate?type=users&format=excel" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-excel me-2 text-info"></i> Export as Excel</a>
+        <a href="/admin/reports/generate?type=users&format=pdf" target="_blank" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-pdf me-2 text-danger"></i> Print / Export PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 6: Audit Logs -->
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm h-100 border-top border-danger border-3">
+      <div class="card-body">
+        <h5 class="card-title fw-bold mb-2"><i class="bi bi-clock-history text-danger me-2"></i> Audit Log Report</h5>
+        <p class="card-text text-muted small">Complete timeline of logins, logout sessions, IP addresses, failed attempts, and browser devices.</p>
+      </div>
+      <div class="card-footer bg-transparent border-0 d-grid gap-2 mb-3 px-3">
+        <a href="/admin/reports/generate?type=audit&format=csv" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-spreadsheet me-2 text-success"></i> Export as CSV</a>
+        <a href="/admin/reports/generate?type=audit&format=excel" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-excel me-2 text-info"></i> Export as Excel</a>
+        <a href="/admin/reports/generate?type=audit&format=pdf" target="_blank" class="btn btn-sm btn-outline-secondary text-start"><i class="bi bi-file-earmark-pdf me-2 text-danger"></i> Print / Export PDF</a>
+      </div>
+    </div>
+  </div>
+</div>

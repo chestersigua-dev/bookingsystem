@@ -1,0 +1,77 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Edit Appointment Booking</h4>
+  <a href="/admin/bookings" class="btn btn-outline-secondary btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-arrow-left"></i> Back to Calendar</a>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form action="/admin/bookings/edit/<%= booking.id %>" method="POST">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <div class="mb-3">
+            <label for="clientId" class="form-label">Client Account <span class="text-danger">*</span></label>
+            <select class="form-select" id="clientId" name="clientId" required>
+              <% clients.forEach(c => { %>
+                <option value="<%= c.id %>" <%= booking.clientId === c.id ? 'selected' : '' %>><%= c.firstName %> <%= c.lastName %> (<%= c.email %>)</option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="serviceId" class="form-label">Service Offering <span class="text-danger">*</span></label>
+            <select class="form-select" id="serviceId" name="serviceId" required>
+              <% services.forEach(s => { %>
+                <option value="<%= s.id %>" <%= booking.serviceId === s.id ? 'selected' : '' %>><%= s.serviceName %> (<%= s.durationMinutes %> mins) - <%= settings.currency || '$' %><%= s.price.toFixed(2) %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="employeeId" class="form-label">Assign Professional Specialist</label>
+            <select class="form-select" id="employeeId" name="employeeId">
+              <option value="">Any Available Professional</option>
+              <% employees.forEach(emp => { %>
+                <option value="<%= emp.id %>" <%= booking.employeeId === emp.id ? 'selected' : '' %>><%= emp.firstName %> <%= emp.lastName %> (<%= emp.role %>)</option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label for="bookingDate" class="form-label">Scheduled Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="bookingDate" name="bookingDate" value="<%= booking.bookingDate.toISOString().slice(0, 10) %>" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="timeStart" class="form-label">Time Start <span class="text-danger">*</span></label>
+              <input type="time" class="form-control" id="timeStart" name="timeStart" value="<%= booking.timeStart %>" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="status" class="form-label">Lifecycle Status <span class="text-danger">*</span></label>
+              <select class="form-select" id="status" name="status" required>
+                <option value="Pending" <%= booking.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                <option value="Confirmed" <%= booking.status === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+                <option value="Completed" <%= booking.status === 'Completed' ? 'selected' : '' %>>Completed</option>
+                <option value="Cancelled" <%= booking.status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                <option value="No Show" <%= booking.status === 'No Show' ? 'selected' : '' %>>No Show</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="remarks" class="form-label">Remarks / Staff Notes</label>
+            <textarea class="form-control" id="remarks" name="remarks" rows="3"><%= booking.remarks || '' %></textarea>
+          </div>
+
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary btn-lg" style="border-radius: var(--card-radius);">
+              Update Appointment Details
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

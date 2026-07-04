@@ -1,0 +1,105 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Create New Staff Account</h4>
+  <a href="/admin/users" class="btn btn-outline-secondary btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-arrow-left"></i> Back to List</a>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form action="/admin/users/create?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">1. Personal Profile</h5>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="firstName" name="firstName" required placeholder="John">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="lastName" name="lastName" required placeholder="Doe">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="email" name="email" required placeholder="staff@example.com">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" name="phone" placeholder="+1 555-0199">
+            </div>
+            <div class="col-md-12 mb-3">
+              <label for="photo" class="form-label">Profile Picture (Avatar)</label>
+              <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
+            </div>
+          </div>
+
+          <h5 class="fw-bold text-primary mb-3 border-top pt-3 border-bottom pb-2">2. Role & Authentication</h5>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="role" class="form-label">System Role <span class="text-danger">*</span></label>
+              <select class="form-select" id="role" name="role" required>
+                <option value="" disabled selected>-- Select Role --</option>
+                <option value="Administrator">Administrator</option>
+                <option value="Employee">Employee</option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="password" class="form-label">Initial Password <span class="text-danger">*</span></label>
+              <input type="password" class="form-control" id="password" name="password" required placeholder="Min 6 characters">
+            </div>
+          </div>
+
+          <h5 class="fw-bold text-primary mb-3 border-top pt-3 border-bottom pb-2">3. Permission Allocation</h5>
+          <p class="text-muted small">Select functional modules this account can access (ignored for Super Admin role).</p>
+          
+          <div class="row mb-4">
+            <div class="col-md-6 mb-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="permissions" value="manage_users" id="perm-users">
+                <label class="form-check-label" for="perm-users">Manage Users / Staff</label>
+              </div>
+            </div>
+            <div class="col-md-6 mb-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="permissions" value="manage_clients" id="perm-clients">
+                <label class="form-check-label" for="perm-clients">Manage Clients Profiles</label>
+              </div>
+            </div>
+            <div class="col-md-6 mb-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="permissions" value="manage_services" id="perm-services">
+                <label class="form-check-label" for="perm-services">Manage Service Offers</label>
+              </div>
+            </div>
+            <div class="col-md-6 mb-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="permissions" value="manage_bookings" id="perm-bookings">
+                <label class="form-check-label" for="perm-bookings">Manage Bookings / Calendar</label>
+              </div>
+            </div>
+            <div class="col-md-6 mb-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="permissions" value="manage_reports" id="perm-reports">
+                <label class="form-check-label" for="perm-reports">Manage Reports & Exports</label>
+              </div>
+            </div>
+            <div class="col-md-6 mb-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="permissions" value="manage_settings" id="perm-settings">
+                <label class="form-check-label" for="perm-settings">Manage System Settings</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary btn-lg" style="border-radius: var(--card-radius);">
+              Save Account
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

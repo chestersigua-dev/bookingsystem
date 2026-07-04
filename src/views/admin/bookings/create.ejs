@@ -1,0 +1,69 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Book Appointment internally</h4>
+  <a href="/admin/bookings" class="btn btn-outline-secondary btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-arrow-left"></i> Back to Calendar</a>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form action="/admin/bookings/create" method="POST">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <div class="mb-3">
+            <label for="clientId" class="form-label">Select Client <span class="text-danger">*</span></label>
+            <select class="form-select select2-client" id="clientId" name="clientId" required>
+              <option value="" disabled selected>-- Select Client Account --</option>
+              <% clients.forEach(c => { %>
+                <option value="<%= c.id %>"><%= c.firstName %> <%= c.lastName %> (<%= c.email %>)</option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="serviceId" class="form-label">Service Offering <span class="text-danger">*</span></label>
+            <select class="form-select" id="serviceId" name="serviceId" required>
+              <option value="" disabled selected>-- Select Service --</option>
+              <% services.forEach(s => { %>
+                <option value="<%= s.id %>"><%= s.serviceName %> (<%= s.durationMinutes %> mins) - <%= settings.currency || '$' %><%= s.price.toFixed(2) %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="employeeId" class="form-label">Assign Professional Specialist</label>
+            <select class="form-select" id="employeeId" name="employeeId">
+              <option value="">Any Available Professional</option>
+              <% employees.forEach(emp => { %>
+                <option value="<%= emp.id %>"><%= emp.firstName %> <%= emp.lastName %> (<%= emp.role %>)</option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="bookingDate" class="form-label">Scheduled Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="bookingDate" name="bookingDate" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="timeStart" class="form-label">Time Start <span class="text-danger">*</span></label>
+              <input type="time" class="form-control" id="timeStart" name="timeStart" required>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="remarks" class="form-label">Internal Remarks / Staff Notes</label>
+            <textarea class="form-control" id="remarks" name="remarks" rows="3" placeholder="Add specific preferences or booking instructions..."></textarea>
+          </div>
+
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary btn-lg" style="border-radius: var(--card-radius);">
+              Save Booking & Confirm
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

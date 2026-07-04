@@ -1,0 +1,66 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-transparent">
+        <h5 class="fw-bold mb-0"><i class="bi bi-person-gear text-primary me-2"></i> Edit Profile Information</h5>
+      </div>
+      <div class="card-body p-4">
+        <form action="/client/profile?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <div class="text-center mb-4">
+            <% if (clientAccount.photo) { %>
+              <img src="/uploads/<%= clientAccount.photo %>" alt="Avatar" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+            <% } else { %>
+              <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px; font-size: 2.5rem;">
+                <%= clientAccount.firstName[0].toUpperCase() %><%= clientAccount.lastName[0].toUpperCase() %>
+              </div>
+            <% } %>
+            <div class="mb-3">
+              <label for="photo" class="form-label small text-muted d-block">Update Profile Picture</label>
+              <input type="file" class="form-control form-control-sm mx-auto" id="photo" name="photo" style="max-width: 250px;" accept="image/*">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="firstName" class="form-label">First Name</label>
+              <input type="text" class="form-control" id="firstName" name="firstName" value="<%= clientAccount.firstName %>" required style="border-radius: var(--card-radius);">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="lastName" class="form-label">Last Name</label>
+              <input type="text" class="form-control" id="lastName" name="lastName" value="<%= clientAccount.lastName %>" required style="border-radius: var(--card-radius);">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address (Read-only)</label>
+            <input type="email" class="form-control bg-light" id="email" value="<%= clientAccount.email %>" readonly style="border-radius: var(--card-radius);">
+          </div>
+
+          <div class="mb-3">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input type="tel" class="form-control" id="phone" name="phone" value="<%= clientAccount.phone || '' %>" placeholder="+1 555-0199" style="border-radius: var(--card-radius);">
+          </div>
+
+          <div class="mb-4">
+            <label for="address" class="form-label">Home Address</label>
+            <textarea class="form-control" id="address" name="address" rows="2" style="border-radius: var(--card-radius);"><%= clientAccount.address || '' %></textarea>
+          </div>
+
+          <h5 class="fw-bold text-primary mb-3 border-top pt-3"><i class="bi bi-shield-lock me-2"></i> Update Password</h5>
+          <div class="mb-4">
+            <label for="password" class="form-label">New Password (Leave empty to keep current)</label>
+            <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" style="border-radius: var(--card-radius);">
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary" style="border-radius: var(--card-radius);">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

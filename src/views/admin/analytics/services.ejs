@@ -1,0 +1,91 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Service Metrics & Performance</h4>
+  <a href="/admin/dashboard" class="btn btn-outline-secondary btn-sm" style="border-radius: var(--card-radius);"><i class="bi bi-arrow-left"></i> Dashboard</a>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-6 col-lg-6">
+    <div class="card shadow-sm p-3 bg-light">
+      <div class="text-xs font-weight-bold text-muted text-uppercase mb-1">Average Service Session Duration</div>
+      <h3 class="fw-bold text-primary mb-0"><%= analytics.averageDuration %> minutes</h3>
+    </div>
+  </div>
+  
+  <div class="col-md-6 col-lg-6">
+    <div class="card shadow-sm p-3 bg-light">
+      <div class="text-xs font-weight-bold text-muted text-uppercase mb-1">Catalog Count</div>
+      <h3 class="fw-bold text-success mb-0"><%= analytics.serviceList ? analytics.serviceList.length : 0 %> offerings</h3>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <!-- Most booked service -->
+  <div class="col-md-6 mb-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-transparent"><h6 class="m-0 fw-bold text-primary">Top 5 Most Booked Services</h6></div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush text-start small">
+          <% analytics.mostBooked.forEach((item, index) => { %>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span><%= index + 1 %>. <strong><%= item.name %></strong></span>
+              <span class="badge bg-success rounded-pill"><%= item.completedCount %> completed bookings</span>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Least booked service -->
+  <div class="col-md-6 mb-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-transparent"><h6 class="m-0 fw-bold text-primary">Least Booked Services</h6></div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush text-start small">
+          <% analytics.leastBooked.forEach((item, index) => { %>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span><%= index + 1 %>. <strong><%= item.name %></strong></span>
+              <span class="badge bg-danger rounded-pill"><%= item.completedCount %> bookings</span>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detailed Services Performance Table -->
+<div class="card shadow-sm mt-2">
+  <div class="card-header bg-transparent"><h6 class="m-0 fw-bold text-primary">Detailed Service Catalog Revenue Performance</h6></div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 text-start small">
+        <thead class="table-light">
+          <tr>
+            <th>Service Name</th>
+            <th>Price</th>
+            <th>Completed Appointments</th>
+            <th>Revenue Generated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!analytics.serviceList || analytics.serviceList.length === 0) { %>
+            <tr>
+              <td colspan="4" class="text-center py-4">No records found.</td>
+            </tr>
+          <% } else { %>
+            <% analytics.serviceList.forEach(s => { %>
+              <tr>
+                <td><strong><%= s.name %></strong></td>
+                <td><%= settings.currency || '$' %><%= s.price.toFixed(2) %></td>
+                <td><span class="badge bg-secondary"><%= s.completedCount %> sessions</span></td>
+                <td><strong><%= settings.currency || '$' %><%= s.revenue.toFixed(2) %></strong></td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
